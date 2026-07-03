@@ -1,0 +1,535 @@
+	<!DOCTYPE html>
+	<html lang="es">
+	<head>
+	    <meta charset="UTF-8">
+	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	    <title>JGM | Servicio Técnico de Gas y Fabricación de Audio</title>
+	    <link rel="preconnect" href="https://fonts.googleapis.com">
+	    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+	    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	    <style>
+	        :root {
+	            --primary: #ff6b00;
+	            --secondary: #003366;
+	            --dark: #1a1a1a;
+	            --light: #f4f4f4;
+	            --white: #ffffff;
+	            --gray: #666666;
+	            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+	            --transition: all 0.3s ease-in-out;
+	        }
+	        * {
+	            margin: 0;
+	            padding: 0;
+	            box-sizing: border-box;
+	        }
+	        html {
+	            scroll-behavior: smooth;
+	        }
+	        body {
+	            font-family: 'Poppins', sans-serif;
+	            line-height: 1.6;
+	            color: var(--dark);
+	            background-color: var(--light);
+	            overflow-x: hidden;
+	        }
+	        /* Navbar */
+	        nav {
+	            background: rgba(26, 26, 26, 0.95);
+	            backdrop-filter: blur(10px);
+	            color: var(--white);
+	            padding: 1rem 5%;
+	            display: flex;
+	            justify-content: space-between;
+	            align-items: center;
+	            position: fixed;
+	            width: 100%;
+	            top: 0;
+	            z-index: 1000;
+	            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+	        }
+	        .logo {
+	            font-size: 1.8rem;
+	            font-weight: 800;
+	            color: var(--primary);
+	            text-transform: uppercase;
+	            letter-spacing: 2px;
+	            display: flex;
+	            align-items: center;
+	            gap: 10px;
+	        }
+	        .logo i {
+	            color: var(--white);
+	        }
+	        .nav-links {
+	            list-style: none;
+	            display: flex;
+	            gap: 2rem;
+	        }
+	        .nav-links a {
+	            color: var(--white);
+	            text-decoration: none;
+	            font-weight: 400;
+	            transition: var(--transition);
+	            position: relative;
+	        }
+	        .nav-links a::after {
+	            content: '';
+	            position: absolute;
+	            bottom: -5px;
+	            left: 0;
+	            width: 0;
+	            height: 2px;
+	            background-color: var(--primary);
+	            transition: var(--transition);
+	        }
+	        .nav-links a:hover::after {
+	            width: 100%;
+	        }
+	        .btn-nav {
+	            background: var(--primary);
+	            padding: 0.6rem 1.5rem;
+	            border-radius: 30px;
+	            font-weight: 600;
+	            transition: var(--transition);
+	        }
+	        .btn-nav:hover {
+	            background: var(--white);
+	            color: var(--dark) !important;
+	            transform: scale(1.05);
+	        }
+	              /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            /* Imagen actualizada: Técnico reparando servicio de gas */
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+            padding: 0 5%;
+        }
+	        .hero-content {
+	            max-width: 800px;
+	            animation: fadeInUp 1s ease-out;
+	        }
+	        .hero h1 {
+	            font-size: 3.5rem;
+	            margin-bottom: 1rem;
+	            font-weight: 800;
+	            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+	        }
+	        .hero h1 span {
+	            color: var(--primary);
+	        }
+	        .hero p {
+	            font-size: 1.2rem;
+	            margin-bottom: 2rem;
+	            font-weight: 300;
+	        }
+	        .hero-btns {
+	            display: flex;
+	            gap: 1.5rem;
+	            justify-content: center;
+	            flex-wrap: wrap;
+	        }
+	        .btn-main {
+	            padding: 1rem 2.5rem;
+	            font-size: 1.1rem;
+	            font-weight: 600;
+	            text-decoration: none;
+	            border-radius: 50px;
+	            display: inline-flex;
+	            align-items: center;
+	            gap: 10px;
+	            transition: var(--transition);
+	            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+	        }
+	        .btn-primary {
+	            background: var(--primary);
+	            color: var(--white);
+	        }
+	        .btn-primary:hover {
+	            background: #e65c00;
+	            transform: translateY(-3px);
+	            box-shadow: 0 8px 20px rgba(255, 107, 0, 0.4);
+	        }
+	        .btn-secondary {
+	            background: #25D366;
+	            color: var(--white);
+	        }
+	        .btn-secondary:hover {
+	            background: #1da851;
+	            transform: translateY(-3px);
+	            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+	        }
+	        /* Services Section */
+	        .services {
+	            padding: 6rem 5%;
+	            background: var(--white);
+	            text-align: center;
+	        }
+	        .section-title {
+	            font-size: 2.5rem;
+	            margin-bottom: 1rem;
+	            color: var(--secondary);
+	            font-weight: 700;
+	        }
+	        .section-subtitle {
+	            color: var(--gray);
+	            margin-bottom: 4rem;
+	            max-width: 600px;
+	            margin-left: auto;
+	            margin-right: auto;
+	        }
+	        .services-grid {
+	            display: grid;
+	            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	            gap: 2rem;
+	        }
+	        .service-card {
+	            background: var(--light);
+	            padding: 2.5rem 2rem;
+	            border-radius: 15px;
+	            transition: var(--transition);
+	            border: 1px solid #e1e1e1;
+	            position: relative;
+	            overflow: hidden;
+	        }
+	        .service-card::before {
+	            content: '';
+	            position: absolute;
+	            top: 0;
+	            left: 0;
+	            width: 100%;
+	            height: 5px;
+	            background: var(--primary);
+	            transform: scaleX(0);
+	            transform-origin: left;
+	            transition: transform 0.4s ease;
+	        }
+	        .service-card:hover {
+	            transform: translateY(-10px);
+	            box-shadow: var(--shadow);
+	            background: var(--white);
+	        }
+	        .service-card:hover::before {
+	            transform: scaleX(1);
+	        }
+	        .service-icon {
+	            font-size: 3rem;
+	            color: var(--primary);
+	            margin-bottom: 1.5rem;
+	            display: inline-block;
+	            transition: var(--transition);
+	        }
+	        .service-card:hover .service-icon {
+	            transform: rotate(10deg) scale(1.1);
+	        }
+	        .service-card h3 {
+	            margin-bottom: 0.8rem;
+	            color: var(--secondary);
+	        }
+	        .service-card p {
+	            color: var(--gray);
+	            font-size: 0.95rem;
+	        }
+	        /* Warranty/Features Section */
+	        .features {
+	            background: var(--secondary);
+	            color: var(--white);
+	            padding: 6rem 5%;
+	            display: grid;
+	            grid-template-columns: 1fr 1fr;
+	            align-items: center;
+	            gap: 4rem;
+	        }
+	        .features-content h2 {
+	            font-size: 2.5rem;
+	            margin-bottom: 1.5rem;
+	            color: var(--primary);
+	        }
+	        .features-content p {
+	            margin-bottom: 2rem;
+	            font-weight: 300;
+	        }
+	        .features-list {
+	            list-style: none;
+	        }
+	        .features-list li {
+	            margin-bottom: 1rem;
+	            display: flex;
+	            align-items: center;
+	            gap: 15px;
+	            font-size: 1.1rem;
+	        }
+	        .features-list i {
+	            color: var(--primary);
+	            font-size: 1.5rem;
+	        }
+	        .features-img {
+	            height: 400px;
+	            background: url('https://images.unsplash.com/photo-1607400201515-c2c41c07d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+	            border-radius: 20px;
+	            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+	            position: relative;
+	        }
+	        .features-img::after {
+	            content: 'GARANTÍA 6 MESES';
+	            position: absolute;
+	            bottom: 20px;
+	            right: 20px;
+	            background: var(--primary);
+	            color: white;
+	            padding: 10px 20px;
+	            font-weight: 700;
+	            border-radius: 5px;
+	            animation: pulse 2s infinite;
+	        }
+	        /* Contact / CTA Section */
+	        .contact {
+	            padding: 6rem 5%;
+	            background: var(--light);
+	            text-align: center;
+	        }
+	        .contact-cards {
+	            display: flex;
+	            justify-content: center;
+	            gap: 2rem;
+	            flex-wrap: wrap;
+	            margin-top: 3rem;
+	        }
+	        .contact-card {
+	            background: var(--white);
+	            padding: 3rem 2rem;
+	            border-radius: 15px;
+	            width: 300px;
+	            box-shadow: var(--shadow);
+	            transition: var(--transition);
+	        }
+	        .contact-card:hover {
+	            transform: translateY(-5px);
+	        }
+	        .contact-icon {
+	            width: 70px;
+	            height: 70px;
+	            background: var(--light);
+	            border-radius: 50%;
+	            display: flex;
+	            align-items: center;
+	            justify-content: center;
+	            margin: 0 auto 1.5rem;
+	            font-size: 2rem;
+	        }
+	        .contact-card:nth-child(1) .contact-icon { color: var(--secondary); }
+	        .contact-card:nth-child(2) .contact-icon { color: #25D366; }
+	        .contact-card h4 {
+	            margin-bottom: 0.5rem;
+	            color: var(--dark);
+	        }
+	        .contact-card a {
+	            text-decoration: none;
+	            color: var(--gray);
+	            font-size: 1.2rem;
+	            font-weight: 600;
+	            transition: var(--transition);
+	        }
+	        .contact-card a:hover {
+	            color: var(--primary);
+	        }
+	        /* Footer */
+	        footer {
+	            background: var(--dark);
+	            color: var(--gray);
+	            text-align: center;
+	            padding: 2rem 5%;
+	        }
+	        footer .logo {
+	            justify-content: center;
+	            margin-bottom: 1rem;
+	            font-size: 1.5rem;
+	        }
+	        /* Floating WhatsApp Button */
+	        .float-wa {
+	            position: fixed;
+	            bottom: 30px;
+	            right: 30px;
+	            width: 60px;
+	            height: 60px;
+	            background: #25D366;
+	            color: white;
+	            border-radius: 50%;
+	            display: flex;
+	            align-items: center;
+	            justify-content: center;
+	            font-size: 2rem;
+	            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+	            z-index: 999;
+	            text-decoration: none;
+	            animation: bounce 2s infinite;
+	        }
+	        /* Animations */
+	        @keyframes fadeInUp {
+	            from { opacity: 0; transform: translateY(50px); }
+	            to { opacity: 1; transform: translateY(0); }
+	        }
+	        @keyframes pulse {
+	            0% { transform: scale(1); }
+	            50% { transform: scale(1.05); }
+	            100% { transform: scale(1); }
+	        }
+	        @keyframes bounce {
+	            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+	            40% {transform: translateY(-10px);}
+	            60% {transform: translateY(-5px);}
+	        }
+	        /* Reveal on Scroll */
+	        .reveal {
+	            opacity: 0;
+	            transform: translateY(30px);
+	            transition: all 0.8s ease;
+	        }
+	        .reveal.active {
+	            opacity: 1;
+	            transform: translateY(0);
+	        }
+	        /* Responsive */
+	        @media (max-width: 768px) {
+	            .nav-links { display: none; }
+	            .hero h1 { font-size: 2.2rem; }
+	            .features { grid-template-columns: 1fr; }
+	            .features-img { height: 250px; }
+	        }
+	    </style>
+	</head>
+	<body>
+	    <!-- Navbar -->
+	    <nav>
+	        <div class="logo"><i class="fas fa-fire"></i> JGM</div>
+	        <ul class="nav-links">
+	            <li><a href="#inicio">Inicio</a></li>
+	            <li><a href="#servicios">Servicios</a></li>
+	            <li><a href="#garantia">Garantía</a></li>
+	            <li><a href="#contacto" class="btn-nav">Contactar</a></li>
+	        </ul>
+	    </nav>
+	    <!-- Hero -->
+	    <header id="inicio" class="hero">
+	        <div class="hero-content">
+	            <h1>Reparación y Mantenimiento en <span>Líneas de Gas</span> y Fabricación de Equipos de Audio y Sonido</h1>
+	            <p>Servicio técnico especializado en electrodomésticos a gas, instalaciones, y fabricación de equipos de sonido de alta potencia. Calidad y total garantía.</p>
+	            <div class="hero-btns">
+	                <a href="tel:3173983507" class="btn-main btn-primary"><i class="fas fa-phone-alt"></i> Llamar Ahora</a>
+	                <a href="https://wa.me/573008014855" class="btn-main btn-secondary"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+	            </div>
+	        </div>
+	    </header>
+	    <!-- Services -->
+	    <section id="servicios" class="services">
+	        <h2 class="section-title reveal">Nuestros Servicios</h2>
+	        <p class="section-subtitle reveal">Contamos con personal técnico altamente capacitado en mantenimiento de gas y fabricación de audio a medida.</p>
+	        <div class="services-grid">
+	            <!-- Servicios Gas -->
+	            <div class="service-card reveal">
+	                <i class="fas fa-fire-flame-curved service-icon"></i>
+	                <h3>Estufas a Gas</h3>
+	                <p>Reparación de encendidos, limpieza de inyectores, fugas de gas y optimización del consumo.</p>
+	            </div>
+	            <div class="service-card reveal">
+	                <i class="fas fa-shower service-icon"></i>
+	                <h3>Calentadores</h3>
+	                <p>Mantenimiento preventivo y correctivo. Solución de problemas de encendido y temperatura.</p>
+	            </div>
+	            <div class="service-card reveal">
+	                <i class="fas fa-wind service-icon"></i>
+	                <h3>Campanas Extractoras</h3>
+	                <p>Limpieza profunda, cambio de filtros y reparación de motores para un ambiente libre de humo.</p>
+	            </div>
+	            <div class="service-card reveal">
+	                <i class="fas fa-cookie-bite service-icon"></i>
+	                <h3>Hornos</h3>
+	                <p>Calibración de temperatura, cambio de termopares y reparación de quemadores.</p>
+	            </div>
+	            <div class="service-card reveal">
+	                <i class="fas fa-tshirt service-icon"></i>
+	                <h3>Secadoras a Gas</h3>
+	                <p>Diagnóstico de sistema de ignición, limpieza de conductos y reparación integral.</p>
+	            </div>
+	            <div class="service-card reveal">
+	                <i class="fas fa-house-signal service-icon"></i>
+	                <h3>Instalaciones a Gas Natural</h3>
+	                <p>Se realizan instalaciones internas para gas natural, garantizando seguridad y cumplimiento de normas.</p>
+	            </div>
+	            <!-- Servicios Audio -->
+	            <div class="service-card reveal">
+	                <i class="fas fa-volume-high service-icon"></i>
+	                <h3>Fabricación de Turbos</h3>
+	                <p>Se fabrican turbos y mini turbos a medida, diseñados para maximizar la potencia y calidad de tu sonido.</p>
+	            </div>
+	            <div class="service-card reveal">
+	                <i class="fas fa-compact-disc service-icon"></i>
+	                <h3>Cajas y Tornamesas</h3>
+	                <p>Fabricación de cajas tipo Cerwin Vega, chismosas y tornamesas de alta resistencia y fidelidad sonora.</p>
+	            </div>
+	        </div>
+	    </section>
+	    <!-- Features / Warranty -->
+	    <section id="garantia" class="features">
+	        <div class="features-content reveal">
+	            <h2>Trabajo Garantizado y de Calidad</h2>
+	            <p>En <strong>JGM</strong> no solo reparamos o fabricamos tu equipo, te damos la tranquilidad de un servicio respaldado. Todos nuestros trabajos incluyen garantía escrita.</p>
+	            <ul class="features-list">
+	                <li><i class="fas fa-check-circle"></i> Garantía de 6 meses después del mantenimiento</li>
+	                <li><i class="fas fa-tools"></i> Repuestos y materiales originales de alta calidad</li>
+	                <li><i class="fas fa-shield-alt"></i> Revisión de seguridad anti-fugas de gas</li>
+	                <li><i class="fas fa-bolt"></i> Atención rápida y puntual</li>
+	            </ul>
+	        </div>
+	        <div class="features-img reveal"></div>
+	    </section>
+	    <!-- Contact -->
+	    <section id="contacto" class="contact">
+	        <h2 class="section-title reveal">Contáctanos Directamente</h2>
+	        <p class="section-subtitle reveal">Estamos listos para atender tu solicitud de mantenimiento, instalación o fabricación.</p>
+	        <div class="contact-cards">
+	            <div class="contact-card reveal">
+	                <div class="contact-icon"><i class="fas fa-phone-volume"></i></div>
+	                <h4>Llamada Telefónica</h4>
+	                <a href="tel:3173983507">317 398 3507</a>
+	            </div>
+	            <div class="contact-card reveal">
+	                <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+	                <h4>WhatsApp</h4>
+	                <a href="https://wa.me/573008014855">300 801 4855</a>
+	            </div>
+	        </div>
+	    </section>
+	    <!-- Footer -->
+	    <footer>
+	        <div class="logo"><i class="fas fa-fire"></i> JGM Servicio Técnico</div>
+	        <p>Expertos en mantenimiento de gas, instalaciones y fabricación de audio.</p>
+	        <p style="margin-top: 10px; font-size: 0.8rem;">&copy; 2026 JGM Servicio Técnico. Todos los derechos reservados.</p>
+	    </footer>
+	    <!-- Floating WhatsApp -->
+	    <a href="https://wa.me/573008014855" class="float-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+	    <script>
+	        // Scroll Reveal Animation
+	        const reveals = document.querySelectorAll('.reveal');
+	        const revealOnScroll = () => {
+	            const windowHeight = window.innerHeight;
+	            const elementVisible = 100;
+	            reveals.forEach((reveal) => {
+	                const elementTop = reveal.getBoundingClientRect().top;
+	                if (elementTop < windowHeight - elementVisible) {
+	                    reveal.classList.add('active');
+	                }
+	            });
+	        };
+	        window.addEventListener('scroll', revealOnScroll);
+	        window.addEventListener('load', revealOnScroll); // Trigger on load for items in view
+	    </script>
+	</body>
+	</html>
